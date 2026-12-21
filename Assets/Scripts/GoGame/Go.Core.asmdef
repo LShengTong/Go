@@ -1,0 +1,6 @@
+{
+    "name":  "Go.Core",
+    "references":  [
+                       "Go.Stone"
+                   ]
+}

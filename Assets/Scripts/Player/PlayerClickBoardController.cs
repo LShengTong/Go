@@ -5,16 +5,15 @@ public sealed class PlayerClickBoardController : MonoBehaviour
     [SerializeField] private GoGame game;
     [SerializeField] private BoardView boardView;
 
-    private void OnEnable() => boardView.Clicked += OnBoardClicked;
+    private void OnEnable() => boardView.IntersectionClicked += OnBoardClicked;
 
     private void OnDisable()
     {
-        if (boardView) boardView.Clicked -= OnBoardClicked;
+        if (boardView) boardView.IntersectionClicked -= OnBoardClicked;
     }
 
-    private void OnBoardClicked(Vector3 worldPosition)
+    private void OnBoardClicked(Vector2Int point)
     {
-        if (boardView.NearestIntersection(worldPosition) is Vector2Int point)
-            game.TryPlay(point.x, point.y, game.PlayerColor);
+        game.TryPlay(point, game.PlayerColor);
     }
 }

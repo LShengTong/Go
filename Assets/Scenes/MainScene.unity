@@ -696,7 +696,6 @@ GameObject:
   m_Component:
   - component: {fileID: 204746306}
   - component: {fileID: 204746309}
-  - component: {fileID: 1916634498}
   - component: {fileID: 204746308}
   - component: {fileID: 204746307}
   m_Layer: 0
@@ -3749,7 +3748,7 @@ BoxCollider:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 204746305}
+  m_GameObject: {fileID: 1916634500}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3762,8 +3761,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 19, y: 0.01, z: 19}
+  m_Center: {x: 0, y: 0.245, z: 0}
 --- !u!114 &1916634499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3776,7 +3775,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cf91373371a4ec0b12c905c4fcd84c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardView
-  boardPlate: {fileID: 204746309}
   boardMarking: {fileID: 1916634502}
 --- !u!1 &1916634500
 GameObject:
@@ -3787,6 +3785,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1916634501}
+  - component: {fileID: 1916634498}
   - component: {fileID: 1916634502}
   m_Layer: 0
   m_Name: BoardMarking

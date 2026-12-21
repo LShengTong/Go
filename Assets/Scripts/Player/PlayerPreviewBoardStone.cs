@@ -6,13 +6,9 @@ public sealed class PlayerPreviewBoardStone : MonoBehaviour
     [SerializeField] private BoardView boardView;
     [SerializeField] private StoneView previewStone;
 
-    private Vector2Int? hovered;
-
     private void OnEnable()
     {
-        boardView.MouseOver += OnMouseOverBoard;
-        boardView.MouseExited += HidePreview;
-        HidePreview();
+        boardView.IntersectionOver += OnIntersectionOver;
         previewStone.SetAppearance(game.PlayerColor, true);
     }
 
@@ -20,30 +16,19 @@ public sealed class PlayerPreviewBoardStone : MonoBehaviour
     {
         if (boardView)
         {
-            boardView.MouseOver -= OnMouseOverBoard;
-            boardView.MouseExited -= HidePreview;
+            boardView.IntersectionOver -= OnIntersectionOver;
         }
         HidePreview();
     }
 
     private void HidePreview()
     {
-        hovered = null;
         if (previewStone) previewStone.gameObject.SetActive(false);
     }
 
-    private void OnMouseOverBoard(Vector3 worldPosition)
+    private void OnIntersectionOver(Vector2Int intersection)
     {
-        var next = boardView.NearestIntersection(worldPosition);
-        if (hovered == next) return;
-        if (next is not Vector2Int point)
-        {
-            HidePreview();
-            return;
-        }
-
-        hovered = point;
-        transform.position = boardView.IntersectionWorldPosition(point.x, point.y);
-        previewStone.gameObject.SetActive(!game.IsForbidden(point.x, point.y));
+        transform.position = boardView.IntersectionWorldPosition(intersection);
+        previewStone.gameObject.SetActive(!game.IsForbidden(intersection));
     }
 }

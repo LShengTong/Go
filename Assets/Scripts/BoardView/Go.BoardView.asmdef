@@ -1,0 +1,8 @@
+{
+    "name":  "Go.BoardView",
+    "references":  [
+                       "Go.Stone",
+                       "Go.Core",
+                       "UnityEngine.UI"
+                   ]
+}

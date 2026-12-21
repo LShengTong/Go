@@ -1,0 +1,8 @@
+{
+    "name":  "Go.Player",
+    "references":  [
+                       "Go.Stone",
+                       "Go.Core",
+                       "Go.BoardView"
+                   ]
+}

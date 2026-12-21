@@ -24,7 +24,7 @@ internal sealed class StoneGroup
         foreach (var stone in stones)
         foreach (var neighbor in StoneGroupMap.Neighbors(stone))
         {
-            if (groupMap.GetColor(neighbor.x, neighbor.y) == StoneColor.Empty)
+            if (groupMap.GetColor(neighbor) == StoneColor.Empty)
                 liberties.Add(neighbor);
         }
         return liberties.Count;

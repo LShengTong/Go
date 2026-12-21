@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 internal sealed class KataGoEngine : IDisposable
 {
@@ -52,12 +53,12 @@ internal sealed class KataGoEngine : IDisposable
 
     internal static string Coordinate(int x, int y) => $"{Columns[x]}{y + 1}";
 
-    internal static (int x, int y) Parse(string move)
+    internal static Vector2Int Parse(string move)
     {
         int x = move.Length > 0 ? Columns.IndexOf(char.ToUpperInvariant(move[0])) : -1;
         if (x < 0 || !int.TryParse(move.Substring(1), out int row) || row < 1 || row > 19)
             throw new InvalidDataException($"Invalid KataGo move: {move}");
-        return (x, row - 1);
+        return new(x, row - 1);
     }
 
     // The caller waits for each response before issuing the next command.

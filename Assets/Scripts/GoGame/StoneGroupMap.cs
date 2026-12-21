@@ -9,8 +9,8 @@ internal sealed class StoneGroupMap
     private readonly HashSet<StoneGroup> groups = new();
 
     internal IReadOnlyCollection<StoneGroup> Groups => groups;
-    internal StoneGroup GetGroup(int x, int y) => groupAt[x, y];
-    internal StoneColor GetColor(int x, int y) => groupAt[x, y]?.Color ?? StoneColor.Empty;
+    internal StoneGroup GetGroup(Vector2Int intersection) => groupAt[intersection.x, intersection.y];
+    internal StoneColor GetColor(Vector2Int intersection) => groupAt[intersection.x, intersection.y]?.Color ?? StoneColor.Empty;
 
     internal static IEnumerable<Vector2Int> Neighbors(Vector2Int p)
     {

@@ -85,7 +85,7 @@ public sealed class KataGoPlayer : MonoBehaviour
         else
         {
             var point = KataGoEngine.Parse(reply);
-            accepted = game.TryPlay(point.x, point.y, Color);
+            accepted = game.TryPlay(point, Color);
         }
         if (!accepted) throw new InvalidOperationException($"KataGo move rejected: {reply}");
         // genmove has already played this stone in KataGo.

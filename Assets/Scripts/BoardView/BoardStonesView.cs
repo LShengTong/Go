@@ -13,7 +13,7 @@ internal sealed class BoardStonesView : MonoBehaviour
         game.StoneChanged += OnStoneChanged;
         for (int x = 0; x < GoGame.Size; x++)
         for (int y = 0; y < GoGame.Size; y++)
-            OnStoneChanged(x, y, game.GetColor(x, y));
+            OnStoneChanged(new(x, y), game.GetColor(new(x, y)));
     }
 
     private void OnDisable()
@@ -21,8 +21,10 @@ internal sealed class BoardStonesView : MonoBehaviour
         if (game) game.StoneChanged -= OnStoneChanged;
     }
 
-    private void OnStoneChanged(int x, int y, StoneColor color)
+    private void OnStoneChanged(Vector2Int intersection, StoneColor color)
     {
+        var x = intersection.x;
+        var y = intersection.y;
         var stone = stones[x, y];
         if (color == StoneColor.Empty)
         {
@@ -34,7 +36,7 @@ internal sealed class BoardStonesView : MonoBehaviour
         if (!stone)
         {
             var surface = boardMarking.transform;
-            var position = surface.TransformPoint(boardMarking.Intersection(x, y));
+            var position = boardMarking.IntersectionWorldPosition(intersection);
             stone = Instantiate(stonePrefab, position, surface.rotation, transform);
             stones[x, y] = stone;
         }

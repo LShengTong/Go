@@ -1,0 +1,7 @@
+{
+    "name":  "Go.KataGo",
+    "references":  [
+                       "Go.Stone",
+                       "Go.Core"
+                   ]
+}

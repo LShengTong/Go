@@ -6,34 +6,34 @@ internal sealed class ForbiddenMoveRules
 
     private readonly MoveHistory history;
 
-    internal ForbiddenMoveRules(StoneGroupMap map, MoveHistory history)
+    public ForbiddenMoveRules(StoneGroupMap map, MoveHistory history)
     {
         this.map = map;
         this.history = history;
     }
 
-    private bool IsKo(int x, int y)
+    private bool IsKo(Vector2Int intersection)
     {
         var last = history.Last;
         if (last == null || last.Captured.Count != 1) return false;
 
         var captured = last.Captured[0];
-        if (captured.x != x || captured.y != y) return false;
+        if (captured != intersection) return false;
 
         // Only a single-stone recapture can restore the previous position.
-        var group = map.GetGroup(last.Point.x, last.Point.y);
+        var group = map.GetGroup(last.Point);
         return group.Stones.Count == 1 && group.GetLiberties() == 1;
     }
 
-    internal bool IsForbidden(int x, int y)
+    public bool IsForbidden(Vector2Int intersection)
     {
-        if (x < 0 || x >= StoneGroupMap.Size || y < 0 || y >= StoneGroupMap.Size ||
-            map.GetGroup(x, y) != null || IsKo(x, y))
+        if (intersection.x < 0 || intersection.x >= StoneGroupMap.Size || intersection.y < 0 || intersection.y >= StoneGroupMap.Size ||
+            map.GetGroup(intersection) != null || IsKo(intersection))
             return true;
 
-        foreach (var neighbor in StoneGroupMap.Neighbors(new Vector2Int(x, y)))
+        foreach (var neighbor in StoneGroupMap.Neighbors(intersection))
         {
-            var group = map.GetGroup(neighbor.x, neighbor.y);
+            var group = map.GetGroup(neighbor);
             if (group == null) return false;
 
             // The proposed point is already one liberty of each adjacent group.

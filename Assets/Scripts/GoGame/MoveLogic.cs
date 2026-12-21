@@ -14,7 +14,7 @@ internal sealed class MoveLogic
         this.history = history;
     }
 
-    internal event System.Action<int, int, StoneColor> StoneChanged;
+    internal event System.Action<Vector2Int, StoneColor> StoneChanged;
     internal event System.Action<StoneColor> CurrentPlayerChanged;
 
     internal bool TryPass(StoneColor color)
@@ -26,20 +26,19 @@ internal sealed class MoveLogic
         return true;
     }
 
-    internal bool TryPlay(int x, int y) => TryPlay(x, y, map.CurrentPlayer);
+    internal bool TryPlay(Vector2Int intersection) => TryPlay(intersection, map.CurrentPlayer);
 
-    internal bool TryPlay(int x, int y, StoneColor color)
+    internal bool TryPlay(Vector2Int intersection, StoneColor color)
     {
-        if (color != map.CurrentPlayer || rules.IsForbidden(x, y))
+        if (color != map.CurrentPlayer || rules.IsForbidden(intersection))
             return false;
 
-        var point = new Vector2Int(x, y);
         var friendly = new List<StoneGroup>();
         var captured = new List<StoneGroup>();
         var adjacent = new HashSet<StoneGroup>();
-        foreach (var neighbor in StoneGroupMap.Neighbors(point))
+        foreach (var neighbor in StoneGroupMap.Neighbors(intersection))
         {
-            var group = map.GetGroup(neighbor.x, neighbor.y);
+            var group = map.GetGroup(neighbor);
             if (group == null || !adjacent.Add(group)) continue;
 
             if (group.Color == color)
@@ -49,19 +48,19 @@ internal sealed class MoveLogic
         }
 
         var connected = friendly.Count == 0 ? new StoneGroup(color, map) : friendly[0];
-        map.AddStone(connected, point);
+        map.AddStone(connected, intersection);
         for (int i = 1; i < friendly.Count; i++)
             map.MergeInto(connected, friendly[i]);
 
         foreach (var group in captured)
             map.RemoveGroup(group);
 
-        history.Record(color, point, captured);
+        history.Record(color, intersection, captured);
         map.CurrentPlayer = color == StoneColor.Black ? StoneColor.White : StoneColor.Black;
         foreach (var group in captured)
         foreach (var stone in group.Stones)
-            StoneChanged?.Invoke(stone.x, stone.y, StoneColor.Empty);
-        StoneChanged?.Invoke(x, y, color);
+            StoneChanged?.Invoke(stone, StoneColor.Empty);
+        StoneChanged?.Invoke(intersection, color);
         CurrentPlayerChanged?.Invoke(map.CurrentPlayer);
         return true;
     }
